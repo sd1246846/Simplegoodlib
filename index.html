@@ -31,7 +31,7 @@
             z-index: 10;
             max-width: 600px;
             margin: 0 auto;
-            padding: 40px 20px 100px 20px; /* Extra bottom padding for the button */
+            padding: 40px 20px 100px 20px;
         }
 
         .code-card {
@@ -70,7 +70,6 @@
             margin-left: 12px;
         }
 
-        /* Small Black Bottom Button */
         .full-view-trigger {
             background: #000000;
             color: #ffffff;
@@ -83,13 +82,12 @@
             letter-spacing: 0.1em;
             cursor: pointer;
             display: block;
-            margin: 40px auto 0 auto;
+            margin: 60px auto 0 auto;
             transition: all 0.2s;
         }
 
         .full-view-trigger:hover {
             border-color: #fff;
-            background: #111;
         }
 
         #fullFrame {
@@ -149,7 +147,7 @@
     <div class="container">
         <header class="mb-10 text-center">
             <h1 class="text-3xl font-black tracking-widest text-white">VAULT V5.6</h1>
-            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-widest">OLED Premium Interface</p>
+            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-widest">Single File OLED Interface</p>
         </header>
 
         <span class="section-label">01 // Initialization</span>
@@ -167,50 +165,30 @@
             <pre><code id="c3" class="language-lua">local Tab1 = Window:CreateTab("Elements")</code></pre>
             <div class="copy-btn" onclick="copyCode('c3')">Copy</div>
         </div>
-        <div class="code-card">
-            <pre><code id="c4" class="language-lua">local Tab2 = Window:CreateTab("Credits")</code></pre>
-            <div class="copy-btn" onclick="copyCode('c4')">Copy</div>
-        </div>
 
         <span class="section-label">03 // Interaction</span>
         <div class="code-card">
-            <pre><code id="c5" class="language-lua">Tab1:AddLabel("UI Components")</code></pre>
+            <pre><code id="c4" class="language-lua">Tab1:AddButton("Sample Button", function() end)</code></pre>
+            <div class="copy-btn" onclick="copyCode('c4')">Copy</div>
+        </div>
+        <div class="code-card">
+            <pre><code id="c5" class="language-lua">Tab1:AddToggle("Sample Toggle", function(s) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c5')">Copy</div>
         </div>
         <div class="code-card">
-            <pre><code id="c6" class="language-lua">Tab1:AddButton("Sample Button", function() end)</code></pre>
+            <pre><code id="c6" class="language-lua">Tab1:AddSlider("Sample Slider", 0, 100, 50, function(v) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c6')">Copy</div>
         </div>
         <div class="code-card">
-            <pre><code id="c7" class="language-lua">Tab1:AddToggle("Sample Toggle", function(s) end)</code></pre>
+            <pre><code id="c7" class="language-lua">Tab1:AddDropdown("Sample Dropdown", {"Opt 1", "Opt 2"}, function(s) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c7')">Copy</div>
         </div>
-        <div class="code-card">
-            <pre><code id="c8" class="language-lua">Tab1:AddSlider("Sample Slider", 0, 100, 50, function(v) end)</code></pre>
-            <div class="copy-btn" onclick="copyCode('c8')">Copy</div>
-        </div>
-        <div class="code-card">
-            <pre><code id="c9" class="language-lua">Tab1:AddDropdown("Sample Dropdown", {"Opt 1", "Opt 2"}, function(s) end)</code></pre>
-            <div class="copy-btn" onclick="copyCode('c9')">Copy</div>
-        </div>
 
-        <span class="section-label">04 // Information</span>
-        <div class="code-card">
-            <pre><code id="c10" class="language-lua">Tab2:AddLabel("Information")</code></pre>
-            <div class="copy-btn" onclick="copyCode('c10')">Copy</div>
-        </div>
-        <div class="code-card">
-            <pre><code id="c11" class="language-lua">Tab2:AddButton("Version: 5.6", function() end)</code></pre>
-            <div class="copy-btn" onclick="copyCode('c11')">Copy</div>
-        </div>
-
-        <!-- Master View Trigger (Moved to Bottom) -->
         <button class="full-view-trigger" onclick="toggleFrame(true)">
             View Full Script
         </button>
     </div>
 
-    <!-- Full Frame Overlay -->
     <div id="fullFrame">
         <div class="frame-header">
             <div class="text-[10px] font-black uppercase text-zinc-500 cursor-pointer" onclick="toggleFrame(false)">← Close</div>
@@ -229,24 +207,20 @@ local Tab2 = Window:CreateTab("Credits")
 -- 3. LABEL (Header)
 Tab1:AddLabel("UI Components")
 
--- 4. BUTTON (No Action)
+-- 4. BUTTON
 Tab1:AddButton("Sample Button", function()
-    -- Nothing happens here
 end)
 
--- 5. TOGGLE (No Action)
+-- 5. TOGGLE
 Tab1:AddToggle("Sample Toggle", function(state)
-    -- Nothing happens here
 end)
 
--- 6. SLIDER (No Action)
+-- 6. SLIDER
 Tab1:AddSlider("Sample Slider", 0, 100, 50, function(value)
-    -- Nothing happens here
 end)
 
--- 7. DROPDOWN (No Action)
+-- 7. DROPDOWN
 Tab1:AddDropdown("Sample Dropdown", {"Option 1", "Option 2", "Option 3"}, function(selected)
-    -- Nothing happens here
 end)
 
 -- SECOND TAB
