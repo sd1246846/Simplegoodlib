@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OLED Luau Vault</title>
+    <title>Luau UI Vault</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
     <style>
@@ -15,6 +15,7 @@
             color: #ffffff;
             margin: 0;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         #snow-canvas {
@@ -22,33 +23,28 @@
             top: 0;
             left: 0;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
         .container {
             position: relative;
             z-index: 10;
-            max-width: 700px;
+            max-width: 600px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 40px 20px 100px 20px; /* Extra bottom padding for the button */
         }
 
         .code-card {
-            background: rgba(10, 10, 10, 0.85);
+            background: rgba(15, 15, 15, 0.9);
             border: 1px solid #1a1a1a;
-            border-radius: 8px;
-            margin-bottom: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 16px;
             min-height: 60px;
             transition: all 0.2s ease;
-        }
-
-        .code-card:hover {
-            border-color: #333;
-            background: rgba(15, 15, 15, 0.95);
         }
 
         pre[class*="language-"] {
@@ -67,46 +63,83 @@
             font-size: 10px;
             font-weight: 900;
             padding: 6px 12px;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             text-transform: uppercase;
-            margin-left: 16px;
             flex-shrink: 0;
-            transition: transform 0.1s;
+            margin-left: 12px;
         }
 
-        .copy-btn:active {
-            transform: scale(0.9);
-        }
-
-        .section-label {
-            font-size: 10px;
-            font-weight: 800;
-            color: #444;
+        /* Small Black Bottom Button */
+        .full-view-trigger {
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-top: 2rem;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
             display: block;
+            margin: 40px auto 0 auto;
+            transition: all 0.2s;
+        }
+
+        .full-view-trigger:hover {
+            border-color: #fff;
+            background: #111;
+        }
+
+        #fullFrame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+        }
+
+        #fullFrame.active { display: flex; }
+
+        .frame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #1a1a1a;
         }
 
         #toast {
             position: fixed;
-            bottom: 30px;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: #ffffff;
-            color: #000000;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: 800;
-            font-size: 11px;
-            transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-            z-index: 1000;
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 12px;
+            z-index: 3000;
+            transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
         }
 
-        #toast.show {
-            transform: translateX(-50%) translateY(0);
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 900;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            display: block;
         }
     </style>
 </head>
@@ -114,23 +147,22 @@
     <canvas id="snow-canvas"></canvas>
 
     <div class="container">
-        <header class="mb-12">
-            <h1 class="text-2xl font-black tracking-widest text-white">V5.6 VAULT</h1>
-            <div class="h-1 w-12 bg-white mt-2"></div>
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-black tracking-widest text-white">VAULT V5.6</h1>
+            <p class="text-zinc-600 text-[10px] uppercase font-bold mt-1 tracking-widest">OLED Premium Interface</p>
         </header>
 
-        <span class="section-label">Core Setup</span>
+        <span class="section-label">01 // Initialization</span>
         <div class="code-card">
             <pre><code id="c1" class="language-lua">local Library = loadstring(game:HttpGet("https://pastebin.com/raw/f0RHa5JE"))()</code></pre>
             <div class="copy-btn" onclick="copyCode('c1')">Copy</div>
         </div>
-
         <div class="code-card">
             <pre><code id="c2" class="language-lua">local Window = Library:CreateWindow("TEMPLATE V5.6", "RESTORE")</code></pre>
             <div class="copy-btn" onclick="copyCode('c2')">Copy</div>
         </div>
 
-        <span class="section-label">Navigation</span>
+        <span class="section-label">02 // Navigation</span>
         <div class="code-card">
             <pre><code id="c3" class="language-lua">local Tab1 = Window:CreateTab("Elements")</code></pre>
             <div class="copy-btn" onclick="copyCode('c3')">Copy</div>
@@ -140,7 +172,7 @@
             <div class="copy-btn" onclick="copyCode('c4')">Copy</div>
         </div>
 
-        <span class="section-label">Tab 1 Elements</span>
+        <span class="section-label">03 // Interaction</span>
         <div class="code-card">
             <pre><code id="c5" class="language-lua">Tab1:AddLabel("UI Components")</code></pre>
             <div class="copy-btn" onclick="copyCode('c5')">Copy</div>
@@ -150,19 +182,19 @@
             <div class="copy-btn" onclick="copyCode('c6')">Copy</div>
         </div>
         <div class="code-card">
-            <pre><code id="c7" class="language-lua">Tab1:AddToggle("Sample Toggle", function(state) end)</code></pre>
+            <pre><code id="c7" class="language-lua">Tab1:AddToggle("Sample Toggle", function(s) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c7')">Copy</div>
         </div>
         <div class="code-card">
-            <pre><code id="c8" class="language-lua">Tab1:AddSlider("Sample Slider", 0, 100, 50, function(value) end)</code></pre>
+            <pre><code id="c8" class="language-lua">Tab1:AddSlider("Sample Slider", 0, 100, 50, function(v) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c8')">Copy</div>
         </div>
         <div class="code-card">
-            <pre><code id="c9" class="language-lua">Tab1:AddDropdown("Sample Dropdown", {"Option 1", "Option 2", "Option 3"}, function(selected) end)</code></pre>
+            <pre><code id="c9" class="language-lua">Tab1:AddDropdown("Sample Dropdown", {"Opt 1", "Opt 2"}, function(s) end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c9')">Copy</div>
         </div>
 
-        <span class="section-label">Tab 2 Elements</span>
+        <span class="section-label">04 // Information</span>
         <div class="code-card">
             <pre><code id="c10" class="language-lua">Tab2:AddLabel("Information")</code></pre>
             <div class="copy-btn" onclick="copyCode('c10')">Copy</div>
@@ -170,6 +202,56 @@
         <div class="code-card">
             <pre><code id="c11" class="language-lua">Tab2:AddButton("Version: 5.6", function() end)</code></pre>
             <div class="copy-btn" onclick="copyCode('c11')">Copy</div>
+        </div>
+
+        <!-- Master View Trigger (Moved to Bottom) -->
+        <button class="full-view-trigger" onclick="toggleFrame(true)">
+            View Full Script
+        </button>
+    </div>
+
+    <!-- Full Frame Overlay -->
+    <div id="fullFrame">
+        <div class="frame-header">
+            <div class="text-[10px] font-black uppercase text-zinc-500 cursor-pointer" onclick="toggleFrame(false)">← Close</div>
+            <div class="copy-btn" onclick="copyCode('masterCode')">Copy All</div>
+        </div>
+        <div class="flex-grow overflow-auto p-6">
+            <pre><code id="masterCode" class="language-lua">local Library = loadstring(game:HttpGet("https://pastebin.com/raw/f0RHa5JE"))()
+
+-- 1. WINDOW
+local Window = Library:CreateWindow("TEMPLATE V5.6", "RESTORE")
+
+-- 2. TABS
+local Tab1 = Window:CreateTab("Elements")
+local Tab2 = Window:CreateTab("Credits")
+
+-- 3. LABEL (Header)
+Tab1:AddLabel("UI Components")
+
+-- 4. BUTTON (No Action)
+Tab1:AddButton("Sample Button", function()
+    -- Nothing happens here
+end)
+
+-- 5. TOGGLE (No Action)
+Tab1:AddToggle("Sample Toggle", function(state)
+    -- Nothing happens here
+end)
+
+-- 6. SLIDER (No Action)
+Tab1:AddSlider("Sample Slider", 0, 100, 50, function(value)
+    -- Nothing happens here
+end)
+
+-- 7. DROPDOWN (No Action)
+Tab1:AddDropdown("Sample Dropdown", {"Option 1", "Option 2", "Option 3"}, function(selected)
+    -- Nothing happens here
+end)
+
+-- SECOND TAB
+Tab2:AddLabel("Information")
+Tab2:AddButton("Version: 5.6", function() end)</code></pre>
         </div>
     </div>
 
@@ -181,20 +263,15 @@
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
         let snowParticles = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         window.addEventListener('resize', resize);
         resize();
-
         class Snowflake {
             constructor() { this.init(); }
             init() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
+                this.size = Math.random() * 1.5 + 0.5;
                 this.speed = Math.random() * 0.4 + 0.1;
                 this.opacity = Math.random() * 0.4;
             }
@@ -209,15 +286,18 @@
                 ctx.fill();
             }
         }
-
-        for(let i=0; i<70; i++) snowParticles.push(new Snowflake());
-
+        for(let i=0; i<60; i++) snowParticles.push(new Snowflake());
         function loop() {
             ctx.clearRect(0,0,canvas.width, canvas.height);
             snowParticles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(loop);
         }
         loop();
+
+        function toggleFrame(show) {
+            document.getElementById('fullFrame').classList.toggle('active', show);
+            document.body.style.overflow = show ? 'hidden' : 'auto';
+        }
 
         function copyCode(id) {
             const text = document.getElementById(id).innerText;
@@ -227,10 +307,9 @@
             el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
-            
             const toast = document.getElementById('toast');
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 1200);
+            setTimeout(() => toast.classList.remove('show'), 1500);
         }
     </script>
 </body>
